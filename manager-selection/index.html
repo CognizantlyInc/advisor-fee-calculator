@@ -17,51 +17,94 @@
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--blue)}a:hover{color:var(--navy)}
-.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
 .top{background:var(--navy);color:#fff}
 .top .wrap{max-width:1120px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
 .top a{color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 .top a.back{font-weight:400;color:var(--mist)}.top a.back:hover{color:#fff}
 .band{background:var(--navy);padding:28px 0 48px}
-main{padding:48px 0 88px}
-.headline{font-family:'EB Garamond',Garamond,Georgia,serif;font-size:28px;line-height:1.25;color:var(--ink);margin:0 0 16px}
 h1{font-family:'EB Garamond',Garamond,Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,46px);line-height:1.1;margin:0;color:#fff}
-.date{font-size:14px;color:var(--muted);margin:0 0 32px}
-.summary{background:#f5f4f0;border-left:3px solid var(--navy);padding:20px 24px;margin:0 0 40px}
-.summary p{margin:0;font-size:16px;line-height:1.6}
-h2{font-family:'EB Garamond',Garamond,Georgia,serif;font-weight:400;font-size:28px;line-height:1.2;margin:48px 0 12px}
-p,li{font-size:16px;line-height:1.7;color:var(--body)}
+.page{max-width:1000px;margin:0 auto;padding:48px 24px 88px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;align-items:start}
+.side{background:#f5f4f0;padding:20px;position:sticky;top:24px}
+.side img{display:block;width:100%;height:auto;margin:0 0 14px}
+.side .name{font-size:16px;font-weight:600;color:var(--ink);margin:0 0 2px;line-height:1.3}
+.side .role{font-size:14px;color:var(--muted);margin:0 0 20px;line-height:1.4}
+.side h2{font-family:Inter,Arial,sans-serif;font-size:14px;font-weight:600;color:var(--ink);margin:0 0 6px;line-height:1.3}
+.side ul{list-style:none;margin:0 0 20px;padding:0}
+.side li{margin:0 0 4px;font-size:15px;line-height:1.4}
+.side p{font-size:15px;line-height:1.5;margin:0 0 6px}
+.content{max-width:680px;min-width:0}
+.headline{font-family:'EB Garamond',Garamond,Georgia,serif;font-size:30px;line-height:1.25;color:var(--ink);margin:0 0 16px;font-weight:400}
+h2{font-family:'EB Garamond',Garamond,Georgia,serif;font-weight:400;font-size:28px;line-height:1.2;margin:56px 0 12px;color:var(--ink)}
+p,li{font-size:17px;line-height:1.65;color:var(--body)}
 p{margin:0 0 14px}
-h3{font-size:17px;margin:22px 0 8px;color:var(--navy)}
+h3{font-size:18px;margin:32px 0 6px;color:var(--navy)}
 ul,ol{margin:0 0 14px;padding-left:22px}
 li{margin-bottom:6px}
+.lede{font-size:19px;line-height:1.6;color:var(--body);margin:0 0 24px}
+.bio p{margin:0 0 10px}
+table{width:100%;border-collapse:collapse;margin:0 0 8px}
+th{background:#f5f4f0;text-align:left;font-size:14px;font-weight:600;color:var(--ink);padding:8px 12px;border-bottom:1px solid var(--line)}
+td{font-size:15px;line-height:1.5;color:var(--body);padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.paper{width:55%}
+td .by{display:block;color:var(--muted);font-size:14px}
 .foot{background:var(--navy);color:#a9b6c3;font-size:12px}
 .foot .wrap{max-width:1120px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px}
 .foot a{color:#a9b6c3}.foot a:hover{color:#fff}
-.lede{font-size:19px;line-height:1.6;color:var(--body);margin:0 0 28px}
-.bio{margin:0 0 32px}
-.bio p{margin:0 0 6px;font-size:15px;line-height:1.65}
-.fine{font-size:14px;color:var(--muted)}
+@media(max-width:820px){
+.page{grid-template-columns:1fr;gap:32px;padding-top:32px}
+.side{position:static;display:grid;grid-template-columns:110px 1fr;column-gap:16px;align-items:start}
+.side img{grid-row:1/3;margin:0}
+.side .nav,.side .contact{grid-column:1/-1;margin-top:16px}
+thead{display:none}
+table,tbody,tr,td{display:block;width:100%}
+td.paper{width:100%;border-bottom:0;padding-bottom:2px}
+td{padding:6px 0}
+tr{border-bottom:1px solid var(--line);padding:8px 0}
+td{border-bottom:0}
+}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><a href="/">Worth the Fees · Prof of Wall Street</a><a class="back" href="/">← Back to the site</a></div></header>
 <div class="band"><div class="wrap"><h1>The Science of Manager Selection</h1></div></div>
-<main><div class="wrap">
+<div class="page">
+<aside class="side">
+<img src="/assets/amos-nadler.webp" alt="Portrait of Dr. Amos Nadler" width="500" height="550">
+<div>
+<p class="name">Amos Nadler, PhD</p>
+<p class="role">Manager selection for institutions</p>
+</div>
+<div class="nav">
+<h2>On this page</h2>
+<ul>
+<li><a href="#approach">Approach</a></li>
+<li><a href="#process">Process</a></li>
+<li><a href="#fees">Fees</a></li>
+<li><a href="#research">Research</a></li>
+</ul>
+</div>
+<div class="contact">
+<h2>Contact</h2>
+<p><a href="mailto:managers@worththefees.com?subject=Sample%20report%20request%3A%20portfolio%20manager%20evaluation&body=Hello%20Amos%2C%0A%0AI%20would%20like%20to%20see%20a%20sample%20report%20on%20a%20portfolio%20manager.%0A%0AName%3A%0AOrganization%3A%0ARole%3A%0AWhat%20we%20are%20deciding%20%28for%20example%2C%20hiring%20a%20new%20manager%20or%20reviewing%20a%20current%20one%29%3A%0AType%20of%20manager%20or%20strategy%3A%0A%0AThank%20you.">Request a sample report</a></p>
+<p><a href="https://calendly.com/profofwallstreet/15min" target="_blank" rel="noopener">Book a 15-minute call</a></p>
+</div>
+</aside>
+<main class="content">
 <p class="headline">Manager selection evidence that holds up after fees</p>
 <p class="lede">I select and monitor external managers for institutions that invest through them: pension funds, endowments and family offices. I bring my own judgment and analytics that grade the decisions behind a manager's record, and I put the reasoning in writing for your committee.</p>
 
 <div class="bio">
-<p><strong>Amos Nadler, PhD</strong></p>
 <p>I have spent my career working out why investors win or lose. My doctoral research at Claremont did it in experimental markets, where I measured what caused over- and underperformance. As chief economist of a hedge fund, I chaired the risk committee, wrote the risk policy and vetted third-party trading systems. As a consultant, I built a four-part due diligence framework (financial, operational, legal and governance) and did due diligence on $500M of private real estate placements. Today I build the metrics that trace a manager's results to individual decisions, using trade-level data, Brinson attribution and risk-adjusted measures.</p>
 </div>
 
-<h2>My approach to manager selection</h2>
-<p>Alpha begins with a good idea that most people haven't had yet. Human managers come up with those ideas. They notice what no column in a spreadsheet records, connect facts from separate places, and act on a view before the data supports it. Systems trained on past data are good at finding what has already been found. I look for the human judgment in a record and test whether it pays.</p>
-<p>I run every selection as a fixed sequence, the same steps in the same order. A fixed sequence frees attention. Once the routine is settled, nobody spends effort deciding what to do next, so the effort goes to the questions that need thought: why this manager, what could break, what the record hides. The process carries the load so the thinking can be excellent.</p>
-<p>Specific skills show up in raw trade data. Whether a manager sizes up the winners, buys dips or chases losses, holds losers too long or sells winners early can be read from what they actually did. Standard performance measures don't capture these, so I developed new metrics that do. They turn the decisions behind a track record into measurements I can compare across managers and across time.</p>
+<h2 id="approach">My approach to manager selection</h2>
+<p>I believe that humans are still able to come up with brilliant ideas and generate outperformance in portfolio management in ways that purely statistical and AI methods cannot.</p>
+<p>These unique discretionary skills are invaluable for generating alpha across market regimes. The main advantage is that a discretionary manager can leverage inputs from various sources to arrive at a unique conclusion that is distinct from purely statistical models.</p>
+<p>Traditional performance and attribution metrics are descriptive, widely understood, and directionally helpful. Yet new, behavioral metrics with clear and quantitative attribution help make better sense of trade data. Trade data along with the manager's own decision approach provides deeper insight into their ability to perform in absolute and in relative metrics.</p>
+<p>Together, my comprehensive approach allows me to provide objective evaluation for pension funds, funds of funds, family offices, and other financial institutions.</p>
 
-<h2>The process</h2>
+<h2 id="process">The process</h2>
 <ol>
 <li>I start with the mandate: what the portfolio needs the manager to be good at, and what the investment policy allows.</li>
 <li>I run the manager's trades through the decision analytics developed at Prof of Wall Street. They grade each decision: what the manager bought, how much they put behind it, what they did when it fell, when they sold, and what the stock did afterward. The grades add up to five skills: stock selection, position sizing, dip buying versus loss chasing, the disposition effect, and what happens after the sell.</li>
@@ -86,7 +129,7 @@ li{margin-bottom:6px}
 <p>Some managers pick very good stocks and then size every position about the same, so their best ideas barely matter. Some hold their losers longer than the evidence supports. Some sell their winners early and watch them keep climbing. Each habit takes a piece out of a good return, and the return alone won't tell you which one is at work.</p>
 <p>For each manager I report which skills the record demonstrates, how consistently, and how much of the return they explain. Then I tell you what that means for the decision in front of you. A skill you can see in the trades is a better thing to bet on than three good years.</p>
 
-<h2>Skill against fees</h2>
+<h2 id="fees">Skill against fees</h2>
 <p>For each manager I set the skills the trades show against what the manager charges: management fees, performance fees, trading costs and, in private funds, the carry. The question is whether the skill I can see is large enough to pay for the cost.</p>
 <p>The research says that is a high bar. Fama and French found that after costs, few active managers have enough skill to cover what they charge. Carhart found that most of the persistence in fund returns came from momentum and from differences in expense ratios, and that the most persistent group was the weakest funds.</p>
 
@@ -98,48 +141,58 @@ li{margin-bottom:6px}
 <h2>Working with your team</h2>
 <p>I can run the selection, or I can work alongside an investment office and bring a second view on its shortlist. Either way I show my reasoning and my data so your team can challenge them. I don't manage money or sell securities, and the managers I look at don't pay me.</p>
 
-<h2>Portfolio manager research</h2>
+<h2 id="research">Portfolio manager research</h2>
 <p>The method draws on published work on skill and luck, how institutions hire and fire managers, and how professional managers trade. These are the papers I rely on most.</p>
 <h3>Skill and luck</h3>
 <p>Past returns are a weak guide. Most of what looks like skill in a record is luck or fees, and a small number of managers show real skill.</p>
-<ul>
-<li><a href="https://doi.org/10.1111/j.1540-6261.1997.tb03808.x" target="_blank" rel="noopener">On Persistence in Mutual Fund Performance</a> (Carhart, 1997)</li>
-<li><a href="https://doi.org/10.1111/j.1540-6261.2006.01015.x" target="_blank" rel="noopener">Can Mutual Fund “Stars” Really Pick Stocks? New Evidence from a Bootstrap Analysis</a> (Kosowski et al., 2006)</li>
-<li><a href="https://doi.org/10.1111/j.1540-6261.2010.01598.x" target="_blank" rel="noopener">Luck versus Skill in the Cross-Section of Mutual Fund Returns</a> (Fama and French, 2010)</li>
-<li><a href="https://doi.org/10.1111/j.1540-6261.2009.01527.x" target="_blank" rel="noopener">False Discoveries in Mutual Fund Performance: Measuring Luck in Estimated Alphas</a> (Barras et al., 2010)</li>
-<li><a href="https://doi.org/10.1016/j.jfineco.2015.05.002" target="_blank" rel="noopener">Measuring Skill in the Mutual Fund Industry</a> (Berk and van Binsbergen, 2015)</li>
-<li><a href="https://doi.org/10.1111/jofi.13123" target="_blank" rel="noopener">Luck versus Skill in the Cross Section of Mutual Fund Returns: Reexamining the Evidence</a> (Harvey and Liu, 2022)</li>
-<li><a href="https://www.nber.org/papers/w26707" target="_blank" rel="noopener">Carhart (1997) Mutual Fund Performance Persistence Disappears Out of Sample</a> (Choi and Zhao, 2021)</li>
-</ul>
+<table>
+<thead><tr><th>Paper</th><th>What it shows</th></tr></thead>
+<tbody>
+<tr><td class="paper"><a href="https://doi.org/10.1111/j.1540-6261.1997.tb03808.x" target="_blank" rel="noopener">On Persistence in Mutual Fund Performance</a><span class="by">Carhart, 1997</span></td><td>Persistence in fund returns is largely explained by momentum and by differences in expenses.</td></tr>
+<tr><td class="paper"><a href="https://doi.org/10.1111/j.1540-6261.2006.01015.x" target="_blank" rel="noopener">Can Mutual Fund “Stars” Really Pick Stocks? New Evidence from a Bootstrap Analysis</a><span class="by">Kosowski et al., 2006</span></td><td>Bootstrap tests find that the outperformance of some top managers is skill, not luck.</td></tr>
+<tr><td class="paper"><a href="https://doi.org/10.1111/j.1540-6261.2010.01598.x" target="_blank" rel="noopener">Luck versus Skill in the Cross-Section of Mutual Fund Returns</a><span class="by">Fama and French, 2010</span></td><td>After costs, few managers have enough skill to cover what they charge.</td></tr>
+<tr><td class="paper"><a href="https://doi.org/10.1111/j.1540-6261.2009.01527.x" target="_blank" rel="noopener">False Discoveries in Mutual Fund Performance: Measuring Luck in Estimated Alphas</a><span class="by">Barras et al., 2010</span></td><td>Most funds have zero alpha net of costs, and the share with real skill has fallen over time.</td></tr>
+<tr><td class="paper"><a href="https://doi.org/10.1016/j.jfineco.2015.05.002" target="_blank" rel="noopener">Measuring Skill in the Mutual Fund Industry</a><span class="by">Berk and van Binsbergen, 2015</span></td><td>The average manager adds value measured in dollars, and that value persists.</td></tr>
+<tr><td class="paper"><a href="https://doi.org/10.1111/jofi.13123" target="_blank" rel="noopener">Luck versus Skill in the Cross Section of Mutual Fund Returns: Reexamining the Evidence</a><span class="by">Harvey and Liu, 2022</span></td><td>Re-examines the Fama and French evidence on skill versus luck.</td></tr>
+<tr><td class="paper"><a href="https://www.nber.org/papers/w26707" target="_blank" rel="noopener">Carhart (1997) Mutual Fund Performance Persistence Disappears Out of Sample</a><span class="by">Choi and Zhao, 2021</span></td><td>The Carhart persistence result does not hold out of sample.</td></tr>
+</tbody>
+</table>
 <h3>Selection, persistence and hiring decisions</h3>
 <p>Institutions tend to hire after strong returns, and the managers they hire have not done better afterward than the ones they fired. Investment consultants’ recommended managers have not beaten the rest.</p>
-<ul>
-<li><a href="https://doi.org/10.1111/j.1540-6261.2009.01550.x" target="_blank" rel="noopener">Performance and Persistence in Institutional Investment Management</a> (Busse et al., 2010)</li>
-<li><a href="https://ideas.repec.org/a/bla/jfinan/v63y2008i4p1805-1847.html" target="_blank" rel="noopener">The Selection and Termination of Investment Management Firms by Plan Sponsors</a> (Goyal and Wahal, 2008)</li>
-<li><a href="https://doi.org/10.1017/S0022109023001072" target="_blank" rel="noopener">Choosing Investment Managers</a> (Goyal et al., 2024)</li>
-<li><a href="https://sfi.ch/en/publications/picking-partners-manager-selection-in-private-markets" target="_blank" rel="noopener">Picking Partners: Manager Selection in Private Markets</a> (Goyal et al., 2026)</li>
-<li><a href="https://doi.org/10.1111/jofi.12289" target="_blank" rel="noopener">Picking Winners? Investment Consultants’ Recommendations of Fund Managers</a> (Jenkinson et al., 2016)</li>
-</ul>
+<table>
+<thead><tr><th>Paper</th><th>What it shows</th></tr></thead>
+<tbody>
+<tr><td class="paper"><a href="https://doi.org/10.1111/j.1540-6261.2009.01550.x" target="_blank" rel="noopener">Performance and Persistence in Institutional Investment Management</a><span class="by">Busse et al., 2010</span></td><td>Examines whether the performance of institutional managers persists.</td></tr>
+<tr><td class="paper"><a href="https://ideas.repec.org/a/bla/jfinan/v63y2008i4p1805-1847.html" target="_blank" rel="noopener">The Selection and Termination of Investment Management Firms by Plan Sponsors</a><span class="by">Goyal and Wahal, 2008</span></td><td>Plan sponsors hire after strong returns, and hired managers do no better afterward than those fired.</td></tr>
+<tr><td class="paper"><a href="https://doi.org/10.1017/S0022109023001072" target="_blank" rel="noopener">Choosing Investment Managers</a><span class="by">Goyal et al., 2024</span></td><td>Studies how institutions choose investment managers.</td></tr>
+<tr><td class="paper"><a href="https://sfi.ch/en/publications/picking-partners-manager-selection-in-private-markets" target="_blank" rel="noopener">Picking Partners: Manager Selection in Private Markets</a><span class="by">Goyal et al., 2026</span></td><td>Studies how institutions select private market managers.</td></tr>
+<tr><td class="paper"><a href="https://doi.org/10.1111/jofi.12289" target="_blank" rel="noopener">Picking Winners? Investment Consultants’ Recommendations of Fund Managers</a><span class="by">Jenkinson et al., 2016</span></td><td>Managers recommended by consultants do not outperform, and the recommendations drive flows.</td></tr>
+</tbody>
+</table>
 <h3>Trading decisions and behavioral biases</h3>
 <p>Buying skill and selling skill are separate, and selling is where professional managers tend to lose the most. Many show the disposition effect, and holding losers too long has a cost.</p>
-<ul>
-<li><a href="https://paperpile.com/c/7jvDPF7D/ouZv" target="_blank" rel="noopener">Selling Fast and Buying Slow: Heuristics and Trading Performance of Institutional Investors</a> (Akepanidtaworn et al., 2023)</li>
-<li><a href="https://doi.org/10.1007/s11156-022-01065-9" target="_blank" rel="noopener">Fund Manager Skill: Selling Matters More!</a> (Tosun et al., 2022)</li>
-<li><a href="https://paperpile.com/c/7jvDPF7D/7Q13D" target="_blank" rel="noopener">The prevalence of the disposition effect in mutual funds’ trades</a> (Cici, 2010)</li>
-<li><a href="https://paperpile.com/c/7jvDPF7D/O2p7" target="_blank" rel="noopener">Change is good or the disposition effect among mutual fund managers</a> (Scherbina and Jin, 2005)</li>
-<li><a href="https://paperpile.com/c/7jvDPF7D/ALj7" target="_blank" rel="noopener">Disposition effect in fund managers: fund and stock-specific factors and the upshot for investors</a> (Andreu et al., 2020)</li>
-<li><a href="https://paperpile.com/c/7jvDPF7D/dOQW" target="_blank" rel="noopener">Disposition effect among Brazilian equity fund managers</a> (Lucchesi et al., 2015)</li>
-<li><a href="https://paperpile.com/c/7jvDPF7D/6zHV" target="_blank" rel="noopener">Overselling Winners and Losers: How Mutual Fund Managers’ Trading Behavior Affects Asset Prices</a> (An and Argyle, 2021)</li>
-<li><a href="https://paperpile.com/c/7jvDPF7D/Cmtjk" target="_blank" rel="noopener">Throwing Good Money after Bad? The Impact of the Escalation of Commitment of Mutual Fund Managers on Fund Performance</a> (Gocek, 2014)</li>
-</ul>
-
+<table>
+<thead><tr><th>Paper</th><th>What it shows</th></tr></thead>
+<tbody>
+<tr><td class="paper"><a href="https://paperpile.com/c/7jvDPF7D/ouZv" target="_blank" rel="noopener">Selling Fast and Buying Slow: Heuristics and Trading Performance of Institutional Investors</a><span class="by">Akepanidtaworn et al., 2023</span></td><td>Managers’ buying shows skill, but their selling underperforms a random-selling benchmark.</td></tr>
+<tr><td class="paper"><a href="https://doi.org/10.1007/s11156-022-01065-9" target="_blank" rel="noopener">Fund Manager Skill: Selling Matters More!</a><span class="by">Tosun et al., 2022</span></td><td>Selling skill matters more than buying skill.</td></tr>
+<tr><td class="paper"><a href="https://paperpile.com/c/7jvDPF7D/7Q13D" target="_blank" rel="noopener">The prevalence of the disposition effect in mutual funds’ trades</a><span class="by">Cici, 2010</span></td><td>Documents the disposition effect in mutual funds’ trades.</td></tr>
+<tr><td class="paper"><a href="https://paperpile.com/c/7jvDPF7D/O2p7" target="_blank" rel="noopener">Change is good or the disposition effect among mutual fund managers</a><span class="by">Scherbina and Jin, 2005</span></td><td>Examines the disposition effect among mutual fund managers.</td></tr>
+<tr><td class="paper"><a href="https://paperpile.com/c/7jvDPF7D/ALj7" target="_blank" rel="noopener">Disposition effect in fund managers: fund and stock-specific factors and the upshot for investors</a><span class="by">Andreu et al., 2020</span></td><td>Examines fund-level and stock-level factors behind the disposition effect in fund managers.</td></tr>
+<tr><td class="paper"><a href="https://paperpile.com/c/7jvDPF7D/dOQW" target="_blank" rel="noopener">Disposition effect among Brazilian equity fund managers</a><span class="by">Lucchesi et al., 2015</span></td><td>Examines the disposition effect among Brazilian equity fund managers.</td></tr>
+<tr><td class="paper"><a href="https://paperpile.com/c/7jvDPF7D/6zHV" target="_blank" rel="noopener">Overselling Winners and Losers: How Mutual Fund Managers’ Trading Behavior Affects Asset Prices</a><span class="by">An and Argyle, 2021</span></td><td>Examines how managers’ selling of winners and losers affects asset prices.</td></tr>
+<tr><td class="paper"><a href="https://paperpile.com/c/7jvDPF7D/Cmtjk" target="_blank" rel="noopener">Throwing Good Money after Bad? The Impact of the Escalation of Commitment of Mutual Fund Managers on Fund Performance</a><span class="by">Gocek, 2014</span></td><td>Examines whether managers who add to losing positions hurt fund performance.</td></tr>
+</tbody>
+</table>
 <h3>Private markets</h3>
 <p>Net of fees, private equity has on average roughly matched public markets, with wide differences between funds. Returns have persisted across a partnership’s successive funds. Buyout funds have outperformed public markets, while venture capital did so in the 1990s and not in the 2000s.</p>
-<ul>
-<li><a href="https://doi.org/10.1111/j.1540-6261.2005.00780.x" target="_blank" rel="noopener">Private Equity Performance: Returns, Persistence, and Capital Flows</a> (Kaplan and Schoar, 2005)</li>
-<li><a href="https://ideas.repec.org/a/bla/jfinan/v69y2014i5p1851-1882.html" target="_blank" rel="noopener">Private Equity Performance: What Do We Know?</a> (Harris, Jenkinson and Kaplan, 2014)</li>
-</ul>
-
+<table>
+<thead><tr><th>Paper</th><th>What it shows</th></tr></thead>
+<tbody>
+<tr><td class="paper"><a href="https://doi.org/10.1111/j.1540-6261.2005.00780.x" target="_blank" rel="noopener">Private Equity Performance: Returns, Persistence, and Capital Flows</a><span class="by">Kaplan and Schoar, 2005</span></td><td>Net of fees, returns roughly match the S&amp;P 500 on average with wide dispersion, and returns persist across a partnership’s funds.</td></tr>
+<tr><td class="paper"><a href="https://ideas.repec.org/a/bla/jfinan/v69y2014i5p1851-1882.html" target="_blank" rel="noopener">Private Equity Performance: What Do We Know?</a><span class="by">Harris, Jenkinson and Kaplan, 2014</span></td><td>Buyouts outperformed public markets. Venture capital outperformed in the 1990s and underperformed in the 2000s.</td></tr>
+</tbody>
+</table>
 <h2>Who I work with</h2>
 <ul>
 <li>Pension funds</li>
@@ -148,11 +201,8 @@ li{margin-bottom:6px}
 <li>Other institutions that invest through external managers</li>
 </ul>
 
-<h2>Contact</h2>
-<p>If you are choosing or reviewing managers, tell me what you are looking at and I will tell you how I would approach it. Pricing is by quote.</p>
-<p><a href="mailto:managers@worththefees.com?subject=Sample%20report%20request%3A%20portfolio%20manager%20evaluation&body=Hello%20Amos%2C%0A%0AI%20would%20like%20to%20see%20a%20sample%20report%20on%20a%20portfolio%20manager.%0A%0AName%3A%0AOrganization%3A%0ARole%3A%0AWhat%20we%20are%20deciding%20%28for%20example%2C%20hiring%20a%20new%20manager%20or%20reviewing%20a%20current%20one%29%3A%0AType%20of%20manager%20or%20strategy%3A%0A%0AThank%20you.">Request a sample report</a> on a portfolio manager<br>
-<a href="https://calendly.com/profofwallstreet/15min" target="_blank" rel="noopener">Book a 15-minute call</a></p>
-</div></main>
+</main>
+</div>
 <footer class="foot"><div class="wrap"><span>© 2026 Cognizantly, Inc. · Prof of Wall Street</span><span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · For education only. Not investment advice.</span></div></footer>
 <script src="/src/analytics.js" defer></script>
 </body>
