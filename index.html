@@ -317,6 +317,20 @@ html[data-country="us"] [data-show="ca"],html[data-country="ca"] [data-show="us"
 .legal .brand{color:#fff}
 .legal-text{display:flex;flex-direction:column;gap:6px;text-align:right}
 @media (max-width:640px){.legal-text{text-align:left}}
+
+/* Three ways to check your fees */
+.ways{margin-bottom:56px}
+.ways-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.way{display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid #5c6b7a;background:var(--navy2);border-radius:var(--r-md)}
+.way .num{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua)}
+.way h3{margin:0;font-size:20px;color:#fff}
+.way p{margin:0;font-size:14px;line-height:1.5;color:var(--mist)}
+.way .btn{margin-top:auto;padding:12px 18px;text-align:center}
+.way-url{display:flex;gap:8px;align-items:stretch;margin-top:auto}
+.way-url code{flex:1;min-width:0;display:flex;align-items:center;padding:10px 12px;font-size:13px;word-break:break-all;color:var(--aqua);background:var(--navy);border:1px solid #5c6b7a;border-radius:var(--r-sm)}
+.way-url button{font:inherit;font-weight:600;font-size:14px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--aqua);color:var(--navy);border:0;border-radius:var(--r-sm)}
+.way-url button:hover{background:#86d7ee}
+@media (max-width:860px){.ways-grid{grid-template-columns:1fr}}
 </style>
 <script src="src/analytics.js" defer></script>
 <script src="src/country.js"></script>
@@ -364,7 +378,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main>
   <section id="calculator" class="calc calc-top">
     <div class="wrap pad">
-      <div class="two" style="align-items:start" data-calc-root>
+      <div class="ways">
+        <span class="eyebrow">Three ways to check your fees</span>
+        <div class="ways-grid">
+          <div class="way">
+            <span class="num">Option 1</span>
+            <h3>Use the free calculator</h3>
+            <p>Enter your account value and all-in cost. See what your fees cost you over time. No sign-up.</p>
+            <a class="btn btn-aqua" href="#calc-form">Start below</a>
+          </div>
+          <div class="way">
+            <span class="num">Option 2 · Free</span>
+            <h3>Email us for the Excel file</h3>
+            <p>Prefer a spreadsheet? Ask and we will send you our fee calculator in Excel, free.</p>
+            <a class="btn btn-ghost" href="mailto:excel@worththefees.com?subject=Excel%20fee%20calculator&amp;body=Hello%2C%0A%0APlease%20send%20me%20the%20free%20Excel%20fee%20calculator.%0A%0AThank%20you." data-excel-request>Email us for the file</a>
+          </div>
+          <div class="way">
+            <span class="num">Option 3</span>
+            <h3>Use our MCP</h3>
+            <p>Add this address in Claude under Settings, Connectors, Add custom connector. Then ask about your fees in plain English. No login.</p>
+            <div class="way-url">
+              <code id="mcp-url">https://mcp.worththefees.com/mcp</code>
+              <button type="button" data-copy-mcp>Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="two" id="calc-form" style="align-items:start" data-calc-root>
         <div class="stack">
           <span class="eyebrow">Free fee calculator</span>
           <h2 class="serif">What will your fees cost you?</h2>
@@ -715,5 +755,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </dialog>
 
 <script src="src/fee-calculator.js"></script>
+<script>
+(function () {
+  var b = document.querySelector('[data-copy-mcp]'), u = document.getElementById('mcp-url');
+  if (!b || !u) return;
+  b.addEventListener('click', function () {
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u.textContent.trim()).then(done, function () {});
+    else { var r = document.createRange(); r.selectNodeContents(u); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} }
+    if (window.pwsTrack) window.pwsTrack('mcp_copy_click', { page_location: location.pathname });
+  });
+})();
+</script>
 </body>
 </html>

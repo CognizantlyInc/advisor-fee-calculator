@@ -14,6 +14,8 @@
  *   sample_report_emailed  "Email me a copy" sent successfully
  *   book_call_click        click on any Calendly link
  *   survey_click           click on the research survey (Tally)
+ *   excel_request_click    click on "Email us for the Excel file"
+ *   mcp_copy_click         click on Copy next to the MCP address
  */
 (function () {
   'use strict';
@@ -103,6 +105,7 @@
       if (!a) return;
       var href = a.getAttribute('href') || '';
       if (/sample-report\.pdf$/.test(href)) track('sample_report_download', { link_text: (a.textContent || '').trim().slice(0, 60) || 'cover image' });
+      else if (a.hasAttribute('data-excel-request')) track('excel_request_click', { page_location: location.pathname });
       else if (/tally\.so/.test(href)) track('survey_click', { page_location: location.pathname });
       else if (/calendly\.com/.test(href)) track('book_call_click', { page_location: location.pathname, link_text: (a.textContent || '').trim().slice(0, 60) });
     });
