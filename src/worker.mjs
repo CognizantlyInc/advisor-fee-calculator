@@ -11,6 +11,7 @@
  */
 
 import calcModule from './fee-calculator.js';
+import { EXCEL_BASE64, EXCEL_FILENAME } from './excel-file.mjs';
 
 const calc = calcModule && calcModule.calculate ? calcModule : globalThis.PWSFeeCalc;
 const COOKIE = 'pws_private';
@@ -22,6 +23,7 @@ export default {
     const path = url.pathname;
     if (path === '/api/report') return emailReport(request, env);
     if (path === '/api/sample-report') return emailSampleReport(request, env);
+    if (path === '/api/excel') return emailExcel(request, env);
     if (path === '/api/event' || path.startsWith('/api/event/')) return recordEvent(request, env);
     const isPrivate = path === '/private' || path.startsWith('/private/');
     if (!isPrivate) return env.ASSETS.fetch(request);
@@ -96,7 +98,7 @@ function json(body, status = 200) {
 // ---------------------------------------------------------------------------
 export const EVENTS = ['calculator_used', 'past_return_entered', 'report_emailed',
   'sample_report_download', 'sample_report_emailed', 'book_call_click', 'survey_click',
-  'excel_request_click', 'mcp_copy_click'];
+  'excel_emailed', 'mcp_copy_click'];
 const DETAILS = ['', 'us', 'ca', 'home', 'private'];
 const eventHits = new Map();
 
@@ -189,6 +191,52 @@ export async function emailSampleReport(request, env) {
     return json({ ok: false, error: 'We couldn’t send it just now. Please try again.' }, 502);
   }
   await sendEnquiry(env, { name: email, contact: email, message: 'Requested the sample report by email.\r\nCame from: ' + cleanSource(d.source), when: new Date() }, 'Sample report sent');
+  return json({ ok: true });
+}
+
+// "Email us for the Excel file." (POST /api/excel, JSON)
+// Emails the DIY fee calculator spreadsheet (attached, built into this Worker
+// by scripts/make-excel-module.mjs) through Resend, then notifies Amos.
+export async function emailExcel(request, env) {
+  if (request.method !== 'POST') return json({ ok: false, error: 'Use POST.' }, 405);
+  let d;
+  try { d = await request.json(); } catch (e) { return json({ ok: false, error: 'Bad request.' }, 400); }
+  if (!d || typeof d !== 'object') return json({ ok: false, error: 'Bad request.' }, 400);
+  if (d.website) return json({ ok: true }); // spam trap: pretend it worked
+  const email = String(d.email || '').trim();
+  if (!validEmail(email)) return json({ ok: false, error: 'Please enter a valid email address.' }, 400);
+  if (tooMany(request)) return json({ ok: false, error: 'Too many requests. Please try again later.' }, 429);
+  if (!env.RESEND_API_KEY) return json({ ok: false, error: 'Email is not switched on yet.' }, 503);
+
+  const origin = new URL(request.url).origin;
+  const html = '<div style="max-width:560px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#1e1e1e">' +
+    '<p style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#5e5e5e;margin:0 0 8px">Worth the Fees · Powered by Prof of Wall Street</p>' +
+    '<h1 style="font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 16px">Your Excel fee calculator</h1>' +
+    '<p style="font-size:15px;line-height:1.6">The spreadsheet is attached. It shows what you pay in total each year, including the fees inside your funds, and what those costs add up to over time compared with a low-cost option.</p>' +
+    '<p style="font-size:15px;line-height:1.6">To use it, open the Calculator tab and replace the example values in the yellow cells with your own. Your results are at the bottom of the tab. The Start Here tab says where to find each number.</p>' +
+    '<p style="font-size:15px;line-height:1.6">If you would like to know why the numbers look the way they do, a full review looks at your advisor’s performance before fees and every buy and sell decision.</p>' +
+    '<p style="margin:20px 0"><a href="https://calendly.com/profofwallstreet/15min" style="display:inline-block;background:#0c1a2a;color:#fff;text-decoration:none;padding:14px 22px;font-weight:600">Book a 15-minute call</a></p>' +
+    '<p style="font-size:13px"><a href="' + origin + '/#calculator" style="color:#1f55a5">Try the free online calculator</a></p>' +
+    '<p style="font-size:11px;color:#8a8a8a;margin-top:28px">You asked us to email this from worththefees.com. We don’t share your email address. For education only. Not investment advice.</p></div>';
+  const text = 'Your Excel fee calculator is attached.\n\nOpen the Calculator tab and replace the example values in the yellow cells with your own. Your results are at the bottom of the tab. The Start Here tab says where to find each number.\n\nBook a 15-minute call: https://calendly.com/profofwallstreet/15min\nTry the free online calculator: ' + origin + '/#calculator\n\nFor education only. Not investment advice.';
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: env.REPORT_FROM || 'Worth the Fees <reports@worththefees.com>',
+      to: [email],
+      reply_to: env.REPORT_REPLY_TO || 'analysis@worththefees.com',
+      subject: 'Your Excel fee calculator from Worth the Fees',
+      html, text,
+      attachments: [{ filename: EXCEL_FILENAME, content: EXCEL_BASE64 }]
+    })
+  });
+  if (!res.ok) {
+    console.log('Resend failed: ' + res.status + ' ' + (await res.text()).slice(0, 300));
+    return json({ ok: false, error: 'We couldn’t send it just now. Please try again.' }, 502);
+  }
+  await sendEnquiry(env, { name: email, contact: email, message: 'Requested the Excel fee calculator by email.\r\nInsights opt-in: ' + (d.optIn ? 'YES' : 'no') + '\r\nCame from: ' + cleanSource(d.source), when: new Date() }, 'Excel calculator sent');
   return json({ ok: true });
 }
 

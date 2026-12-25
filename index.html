@@ -326,12 +326,24 @@ html[data-country="us"] [data-show="ca"],html[data-country="ca"] [data-show="us"
 .way h3{margin:0;font-size:20px;color:#fff}
 .way p{margin:0;font-size:14px;line-height:1.5;color:var(--mist)}
 .way .btn{margin-top:auto;padding:12px 18px;text-align:center}
+.way form{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.way .er-row{display:flex;gap:8px}
+.calc .way input[type=email]{flex:1;min-width:0;font-size:16px;padding:12px;background:var(--navy);border-radius:var(--r-sm)}
+.way .er-row button{font:inherit;font-weight:600;font-size:15px;padding:12px 18px;min-height:44px;cursor:pointer;background:var(--aqua);color:var(--navy);border:0;border-radius:var(--r-sm)}
+.way .er-row button:hover{background:#86d7ee}.way .er-row button:disabled{opacity:.6;cursor:wait}
+.way .er-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.calc .way .er-opt{flex-direction:row;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5}
+.calc .way .er-opt input{width:auto;padding:0;margin-top:2px}
+.way .er-status{margin:0;font-size:13px;min-height:1em;color:var(--mist)}
+.way .er-status[data-ok="yes"]{color:#7fd1b0}.way .er-status[data-ok="no"]{color:#ff9c8f}
+.way .er-fine{margin:0;font-size:12px;color:var(--mist)}.way .er-fine a{color:var(--aqua)}
 .way-url{display:flex;gap:8px;align-items:stretch;margin-top:auto}
 .way-url code{flex:1;min-width:0;display:flex;align-items:center;padding:10px 12px;font-size:13px;word-break:break-all;color:var(--aqua);background:var(--navy);border:1px solid #5c6b7a;border-radius:var(--r-sm)}
 .way-url button{font:inherit;font-weight:600;font-size:14px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--aqua);color:var(--navy);border:0;border-radius:var(--r-sm)}
 .way-url button:hover{background:#86d7ee}
 .way-note{font-size:13px;color:var(--mist)}.way-note a{color:var(--aqua)}
-@media (max-width:860px){.ways-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.ways-grid{grid-template-columns:minmax(0,1fr)}}
+.way{min-width:0}
 </style>
 <script src="src/analytics.js" defer></script>
 <script src="src/country.js"></script>
@@ -391,8 +403,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="way">
             <span class="num">Option 2 · Free</span>
             <h3>Email us for the Excel file</h3>
-            <p>Prefer a spreadsheet? Ask and we will send you our fee calculator in Excel, free.</p>
-            <a class="btn btn-ghost" href="mailto:analysis@worththefees.com?subject=Excel%20fee%20calculator&amp;body=Hello%2C%0A%0APlease%20send%20me%20the%20free%20Excel%20fee%20calculator.%0A%0AThank%20you." data-excel-request>Email us for the file</a>
+            <p>Prefer a spreadsheet? Enter your email and we will send you our fee calculator in Excel, free.</p>
+            <form action="/api/excel" data-excel-email novalidate>
+              <div class="er-row">
+                <input type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address" required>
+                <button type="submit">Send</button>
+              </div>
+              <label class="er-trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+              <label class="er-opt"><input type="checkbox" name="optin"> Also send me occasional insights on fees and investing. Unsubscribe anytime.</label>
+              <p class="er-status" data-status aria-live="polite"></p>
+              <p class="er-fine">We send this one file and never share your email. See our <a href="/privacy/">Privacy Policy</a>.</p>
+            </form>
           </div>
           <div class="way">
             <span class="num">Option 3</span>
@@ -757,6 +778,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </dialog>
 
 <script src="src/fee-calculator.js"></script>
+<script>
+(function () {
+  var f = document.querySelector('[data-excel-email]'); if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var st = f.querySelector('[data-status]'), b = f.querySelector('button'), em = f.querySelector('[name=email]');
+    var say = function (t, ok) { st.textContent = t; st.setAttribute('data-ok', ok ? 'yes' : 'no'); };
+    if (!em.value.trim()) { say('Please enter your email address.', false); return; }
+    b.disabled = true; say('Sending…', true);
+    fetch(f.getAttribute('action'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: em.value.trim(), website: f.querySelector('[name=website]').value, optIn: f.querySelector('[name=optin]').checked, source: window.pwsSource ? window.pwsSource() : '' }) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (r) { if (r && r.ok) { say('Sent. Check your inbox (and spam folder) in a minute or two.', true); if (window.pwsTrack) window.pwsTrack('excel_emailed'); } else say((r && r.error) || 'We couldn’t send it just now. Please try again.', false); })
+      .catch(function () { say('We couldn’t send it just now. Please try again.', false); })
+      .then(function () { b.disabled = false; });
+  });
+})();
+</script>
 <script>
 (function () {
   var b = document.querySelector('[data-copy-mcp]'), u = document.getElementById('mcp-url');

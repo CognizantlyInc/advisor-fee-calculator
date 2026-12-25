@@ -171,6 +171,40 @@ test('sample report is emailed with the PDF attached, and Amos is notified', asy
   } finally { globalThis.fetch = realFetch; }
 });
 
+test('Excel calculator is emailed as an attachment, and Amos is notified', async () => {
+  const calls = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { calls.push(JSON.parse(init.body)); return new Response('{}', { status: 200 }); };
+  try {
+    const r = await worker.fetch(new Request('https://worththefees.com/api/excel', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': 'x' + Math.random() },
+      body: JSON.stringify({ email: 'sam@example.com', optIn: true, source: 'marcus' })
+    }), { ASSETS, RESEND_API_KEY: 'test', NOTIFY_EMAIL: 'owner@example.com' });
+    assert.equal((await r.json()).ok, true);
+    assert.deepEqual(calls[0].to, ['sam@example.com']);
+    assert.equal(calls[0].reply_to, 'analysis@worththefees.com');
+    assert.match(calls[0].attachments[0].filename, /\.xlsx$/);
+    assert.equal(Buffer.from(calls[0].attachments[0].content, 'base64').subarray(0, 2).toString(), 'PK'); // a real .xlsx (zip)
+    assert.match(calls[1].subject, /^Excel calculator sent: sam@example.com/);
+    assert.match(calls[1].text, /Insights opt-in: YES/);
+    assert.match(calls[1].text, /Came from: marcus/);
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test('Excel request: bad email and spam trap send nothing', async () => {
+  const calls = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { calls.push(init.body); return new Response('{}', { status: 200 }); };
+  try {
+    const send = (body) => worker.fetch(new Request('https://worththefees.com/api/excel', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': 'y' + Math.random() }, body: JSON.stringify(body)
+    }), { ASSETS, RESEND_API_KEY: 'test' });
+    assert.equal((await send({ email: 'nope' })).status, 400);
+    assert.equal((await (await send({ email: 'bot@example.com', website: 'spam.com' })).json()).ok, true);
+    assert.equal(calls.length, 0);
+  } finally { globalThis.fetch = realFetch; }
+});
+
 // ---- Anonymous usage counts ----
 test('events are counted in D1, unknown events are refused', async () => {
   const writes = [];
